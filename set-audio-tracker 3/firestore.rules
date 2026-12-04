@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Data lives under /teams/<team code>/... Only people who know the code can reach it.
+    match /teams/{team}/{col}/{id} {
+      allow read, write: if team.size() >= 6;
+    }
+  }
+}
